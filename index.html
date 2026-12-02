@@ -51,11 +51,11 @@
     font-family: 'Playfair Display', serif;
     font-size: 1.4rem; color: var(--accent); letter-spacing: 0.02em;
   }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; }
   .nav-links a {
-    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    color: var(--muted); text-decoration: none; font-size: 0.8rem;
     letter-spacing: 0.08em; text-transform: uppercase;
-    transition: color 0.3s;
+    transition: color 0.3s; white-space: nowrap;
   }
   .nav-links a:hover { color: var(--accent); }
 
@@ -106,7 +106,7 @@
 
   .hero-sub {
     font-size: 1.1rem; color: var(--muted); line-height: 1.7;
-    max-width: 520px; margin: 0 auto 2.5rem;
+    max-width: 560px; margin: 0 auto 2.5rem;
     animation: fadeUp 1s 0.3s ease both;
   }
 
@@ -225,6 +225,7 @@
 
   /* ── EXPERIENCE ── */
   #experience { background: var(--surface); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
   .exp-item {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 2rem; transition: all 0.3s;
@@ -247,12 +248,13 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 20px; padding: 2rem; position: relative;
     overflow: hidden; transition: all 0.4s;
+    display: flex; flex-direction: column;
   }
   .proj-card::after {
     content: ''; position: absolute; top: 0; right: 0;
     width: 120px; height: 120px;
     background: radial-gradient(circle at top right, rgba(192,132,252,0.12), transparent 70%);
-    transition: all 0.4s;
+    transition: all 0.4s; pointer-events: none;
   }
   .proj-card:hover { border-color: rgba(192,132,252,0.5); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow); }
   .proj-card:hover::after { opacity: 2; width: 200px; height: 200px; }
@@ -260,20 +262,28 @@
     font-family: 'DM Mono', monospace; font-size: 0.75rem;
     color: var(--accent); opacity: 0.6; margin-bottom: 0.75rem;
   }
+  .proj-badge {
+    display: inline-block; align-self: flex-start;
+    background: rgba(251,191,36,0.1); color: var(--gold);
+    border: 1px solid rgba(251,191,36,0.25);
+    padding: 0.15rem 0.65rem; border-radius: 100px;
+    font-size: 0.7rem; font-family: 'DM Mono', monospace;
+    margin-bottom: 0.75rem; letter-spacing: 0.04em;
+  }
   .proj-name {
     font-family: 'Playfair Display', serif; font-size: 1.4rem;
     margin-bottom: 1rem; line-height: 1.2;
   }
   .proj-link {
-    display: inline-block; font-size: 0.78rem; color: var(--accent);
+    display: inline-block; align-self: flex-start; font-size: 0.78rem; color: var(--accent);
     text-decoration: none; margin-bottom: 1rem; font-family: 'DM Mono', monospace;
     border-bottom: 1px solid transparent; transition: border-color 0.3s;
   }
   .proj-link:hover { border-color: var(--accent); }
-  .proj-bullets { list-style: none; margin-bottom: 1.5rem; }
+  .proj-bullets { list-style: none; margin-bottom: 1.5rem; flex: 1; }
   .proj-bullets li {
     color: var(--muted); font-size: 0.85rem; padding: 0.3rem 0;
-    padding-left: 1.2rem; position: relative;
+    padding-left: 1.2rem; position: relative; line-height: 1.55;
   }
   .proj-bullets li::before {
     content: '›'; position: absolute; left: 0; color: var(--accent);
@@ -286,6 +296,7 @@
   }
 
   /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--surface); }
   .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .ach-section-title {
     font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.25rem;
@@ -326,7 +337,6 @@
   }
 
   /* ── EDUCATION ── */
-  #education { background: var(--surface); }
   .edu-timeline { position: relative; padding-left: 2rem; }
   .edu-timeline::before {
     content: ''; position: absolute; left: 0; top: 0; bottom: 0;
@@ -349,7 +359,7 @@
   }
 
   /* ── CONTACT ── */
-  #contact { text-align: center; }
+  #contact { text-align: center; background: var(--surface); }
   .contact-card {
     max-width: 600px; margin: 0 auto;
     background: var(--card); border: 1px solid var(--border);
@@ -411,14 +421,22 @@
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { gap: 1rem; overflow-x: auto; }
+  }
   @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1rem; }
+    nav { padding: 1rem 1.5rem; gap: 1rem; }
     .about-grid { grid-template-columns: 1fr; text-align: center; }
     .about-visual { margin-bottom: 2rem; }
     .ach-grid { grid-template-columns: 1fr; }
     .contact-chips { justify-content: center; }
     .exp-header { flex-direction: column; }
+    .projects-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -433,6 +451,7 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -445,7 +464,7 @@
   <div class="hero-content">
     <div class="hero-badge"><div class="dot"></div> Open to Opportunities</div>
     <h1 class="hero-title">Yashika<br/><span>Keshari</span></h1>
-    <p class="hero-sub">Computer Science student & Software Development Engineer aspirant — building full-stack platforms, computer vision tools, and AI-assisted applications.</p>
+    <p class="hero-sub">Computer Science student &amp; Software Development Engineer aspirant — building full-stack platforms, multi-agent AI systems, and computer vision tools.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View My Work</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
@@ -472,13 +491,13 @@
         <div class="section-label">// About Me</div>
         <h2 class="section-title">Turning ideas into <span style="color:var(--accent);font-style:italic">reality</span></h2>
         <div class="section-line"></div>
-        <p>I'm a <strong>final-year Computer Science student</strong> at ABES Engineering College, Ghaziabad, actively looking for Software Development Engineer internship opportunities.</p>
-        <p>I build <strong>full-stack platforms</strong> and <strong>computer vision applications</strong> — from a YouTube analytics tool with a rule-based recommendation engine, to a food-label scanner that flags harmful substances from images.</p>
-        <p>I've completed a virtual internship with <strong>IBM</strong> in Generative AI, earned certifications from <strong>Infosys</strong> in Python and Java, and hold a Data Science certification covering Python, data analysis, and ML fundamentals.</p>
+        <p>I'm a <strong>final-year Computer Science student</strong> at ABES Engineering College, Ghaziabad, actively looking for Software Development Engineer internship and entry-level opportunities.</p>
+        <p>I build <strong>full-stack platforms</strong>, <strong>agentic AI applications</strong> and <strong>computer vision tools</strong> — from a YouTube analytics platform and a multi-agent news pipeline with failure recovery and human approval, to a food-label scanner that flags harmful substances from images.</p>
+        <p>I've completed internships with <strong>IBM</strong> (Generative AI) and <strong>InAmigos Foundation</strong> (AI Web Development), reached the zonal round of the <strong>Women Who Master Hackathon 2026</strong>, and hold certifications from Infosys, Cisco, Simplilearn and CodeWithHarry.</p>
         <div class="contact-chips">
           <a href="mailto:yashikakeshariykmzp@gmail.com" class="chip">✉ Email</a>
-          <a href="https://linkedin.com/in/yashika-keshari" class="chip" target="_blank">💼 LinkedIn</a>
-          <a href="https://github.com/Yashika366" class="chip" target="_blank">🐙 GitHub</a>
+          <a href="https://linkedin.com/in/yashika-keshari" class="chip" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a href="https://github.com/Yashika366" class="chip" target="_blank" rel="noopener">🐙 GitHub</a>
           <a href="tel:+919151344544" class="chip">📞 +91 9151344544</a>
         </div>
       </div>
@@ -507,7 +526,8 @@
         <div class="skill-icon">⚛️</div>
         <div class="skill-cat">Frameworks</div>
         <div class="skill-tags">
-          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Flask</span><span class="tag">FastAPI</span>
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span>
+          <span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span>
         </div>
       </div>
       <div class="skill-card reveal">
@@ -516,6 +536,14 @@
         <div class="skill-tags">
           <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
           <span class="tag">scikit-learn</span><span class="tag">OpenCV</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-cat">AI &amp; GenAI</div>
+        <div class="skill-tags">
+          <span class="tag">Prompt Engineering</span><span class="tag">Multi-Agent Systems</span>
+          <span class="tag">Claude</span><span class="tag">GPT-4o</span><span class="tag">Gemini</span><span class="tag">AWS PartyRock</span>
         </div>
       </div>
       <div class="skill-card reveal">
@@ -530,6 +558,7 @@
         <div class="skill-cat">Core Concepts</div>
         <div class="skill-tags">
           <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Operating Systems</span>
+          <span class="tag">REST APIs</span><span class="tag">JWT Auth</span>
         </div>
       </div>
       <div class="skill-card reveal">
@@ -537,6 +566,14 @@
         <div class="skill-cat">Developer Tools</div>
         <div class="skill-tags">
           <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Eclipse</span>
+          <span class="tag">Cursor</span><span class="tag">GitHub Copilot</span><span class="tag">Render</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-cat">Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">Salesforce Trailhead</span><span class="tag">Render</span>
         </div>
       </div>
     </div>
@@ -551,18 +588,34 @@
       <h2 class="section-title">Experience</h2>
       <div class="section-line"></div>
     </div>
-    <div class="exp-item reveal">
-      <div class="exp-header">
-        <div>
-          <div class="exp-role">Virtual Internship</div>
-          <div class="exp-company">IBM · Remote</div>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">AI Web Development Intern</div>
+            <div class="exp-company">InAmigos Foundation · Remote</div>
+          </div>
+          <div class="exp-date">23 Jul 2026 – 5 Aug 2026</div>
         </div>
-        <div class="exp-date">Jul 2025 – Aug 2025</div>
+        <ul class="exp-bullets">
+          <li>Identified a real-world problem statement and built <strong style="color:var(--text)">Social Sage</strong>, a full-stack YouTube channel analytics platform, as the internship project.</li>
+          <li>Worked across a FastAPI backend, MongoDB and a React frontend, and verified the system with 7 functional tests, all passing.</li>
+          <li>Learned how to integrate AI-driven features into a web system; documented the work in a formal internship / mini-project report.</li>
+        </ul>
       </div>
-      <ul class="exp-bullets">
-        <li>Built a context-aware AI translation application in the Generative AI domain, using prompt-engineering techniques across 5+ language pairs to preserve semantic meaning.</li>
-        <li>Earned a performance-based stipend for consistent performance and successful completion of program milestones.</li>
-      </ul>
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Virtual Internship</div>
+            <div class="exp-company">IBM · Remote</div>
+          </div>
+          <div class="exp-date">Jul 2025 – Aug 2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built a context-aware AI translation application in the Generative AI domain, using prompt-engineering techniques across 5+ language pairs to preserve semantic meaning.</li>
+          <li>Earned a performance-based stipend for consistent performance and successful completion of program milestones.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -576,10 +629,56 @@
       <div class="section-line"></div>
     </div>
     <div class="projects-grid">
+
       <div class="proj-card reveal">
         <div class="proj-num">01 / Project</div>
+        <span class="proj-badge">Escape Velocity 1.0 AI Hackathon</span>
+        <div class="proj-name">The Resilient News Anchor 📰</div>
+        <!-- TODO: replace with your real repo URL -->
+        <a href="https://github.com/Yashika366" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
+        <ul class="proj-bullets">
+          <li>Multi-agent system with three roles — Planner/Tool-Caller, Critic/Recovery and Synthesizer/Auditor — that builds news briefings from live GDELT and Hacker News APIs</li>
+          <li>Built-in failure injection, two-tier recovery, a heuristic promo-content critic, a step limit, a full audit trail and a human approval gate</li>
+          <li>FastAPI backend with a React (Vite) frontend; known limitations are documented in the README</li>
+        </ul>
+        <div class="proj-tag-row">
+          <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">React</span><span class="proj-tag">Vite</span><span class="proj-tag">Multi-Agent</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">02 / Project</div>
+        <span class="proj-badge">Razorpay AI Builder Internship</span>
+        <div class="proj-name">Agentic Cart Recovery &amp; Upsell Assistant 🛒</div>
+        <!-- TODO: replace with your real repo URL -->
+        <a href="https://github.com/Yashika366" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
+        <ul class="proj-bullets">
+          <li>Agentic assistant built to recover abandoned carts and suggest upsells for an e-commerce flow</li>
+          <li>FastAPI backend with a lightweight vanilla HTML/CSS/JS frontend and in-memory storage</li>
+        </ul>
+        <div class="proj-tag-row">
+          <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Agentic AI</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">03 / Project</div>
+        <span class="proj-badge">Women Who Master Hackathon 2026 · Zonal Round</span>
+        <div class="proj-name">Re:Route — Career Comeback Simulator 🧭</div>
+        <ul class="proj-bullets">
+          <li>Individual project built on AWS PartyRock for the zonal round at Amity University, Noida</li>
+          <li>A simulator concept that helps users plan a career comeback</li>
+        </ul>
+        <div class="proj-tag-row">
+          <span class="proj-tag">AWS PartyRock</span><span class="proj-tag">Gen AI</span><span class="proj-tag">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">04 / Project</div>
+        <span class="proj-badge">InAmigos Internship · BCS 752 Mini Project</span>
         <div class="proj-name">Social Sage 📊</div>
-        <a href="https://github.com/Yashika366/Social_Sage" class="proj-link" target="_blank">GitHub →</a>
+        <a href="https://github.com/Yashika366/Social_Sage" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
         <ul class="proj-bullets">
           <li>Full-stack YouTube channel analytics platform with JWT-based authentication and MongoDB upsert caching, cutting redundant API calls by an estimated 60%</li>
           <li>Rule-based recommendation engine computing engagement rate, views-to-subscriber ratio, and a composite growth score across 3+ metrics</li>
@@ -589,10 +688,25 @@
           <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">React</span><span class="proj-tag">MongoDB</span><span class="proj-tag">YouTube Data API v3</span>
         </div>
       </div>
+
       <div class="proj-card reveal">
-        <div class="proj-num">02 / Project</div>
+        <div class="proj-num">05 / Project</div>
+        <span class="proj-badge">HCLTech Career Shaper Programme · Project 28</span>
+        <div class="proj-name">Movie Recommendation System 🎬</div>
+        <!-- TODO: add repo URL and your final tech stack/metrics once the project is submitted -->
+        <ul class="proj-bullets">
+          <li>Personalized movie recommender based on collaborative filtering, built as an individual industry project</li>
+          <li>Covers exploratory data analysis, a project report and synopsis, and a working app on the provided dataset</li>
+        </ul>
+        <div class="proj-tag-row">
+          <span class="proj-tag">Python</span><span class="proj-tag">Collaborative Filtering</span><span class="proj-tag">EDA</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">06 / Project</div>
         <div class="proj-name">SafeHarvest AI 🥗</div>
-        <a href="https://github.com/Yashika366/safeHarvest-AI" class="proj-link" target="_blank">GitHub →</a>
+        <a href="https://github.com/Yashika366/safeHarvest-AI" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
         <ul class="proj-bullets">
           <li>Computer-vision application that analyzes food product images to flag potentially harmful substances, helping users make informed purchasing decisions in under 3 seconds per scan</li>
           <li>Image processing and analysis pipelines using OpenCV for ingredient/label detection</li>
@@ -602,10 +716,12 @@
           <span class="proj-tag">Python</span><span class="proj-tag">Flask</span><span class="proj-tag">OpenCV</span><span class="proj-tag">React</span>
         </div>
       </div>
+
       <div class="proj-card reveal">
-        <div class="proj-num">03 / Project</div>
+        <div class="proj-num">07 / Project</div>
+        <span class="proj-badge">Team Project</span>
         <div class="proj-name">Skill-Based Barter System 🤝</div>
-        <a href="https://skill-swapp.onrender.com" class="proj-link" target="_blank">Live Demo →</a>
+        <a href="https://skill-swapp.onrender.com" class="proj-link" target="_blank" rel="noopener">Live Demo →</a>
         <ul class="proj-bullets">
           <li>Full-stack skill-exchange/barter platform built collaboratively with a team</li>
           <li>Developed 10+ Node.js/Express REST API endpoints handling the HTTP request/response cycle, along with MongoDB data models</li>
@@ -615,10 +731,12 @@
           <span class="proj-tag">Node.js</span><span class="proj-tag">Express</span><span class="proj-tag">MongoDB</span><span class="proj-tag">React</span>
         </div>
       </div>
+
       <div class="proj-card reveal">
-        <div class="proj-num">04 / Project</div>
+        <div class="proj-num">08 / Project</div>
+        <span class="proj-badge">IBM Generative AI Internship</span>
         <div class="proj-name">AI-Powered Translator 🌐</div>
-        <a href="https://github.com/Yashika366/AI-translator" class="proj-link" target="_blank">GitHub →</a>
+        <a href="https://github.com/Yashika366/AI-translator" class="proj-link" target="_blank" rel="noopener">GitHub →</a>
         <ul class="proj-bullets">
           <li>Context-aware AI translation application built during the IBM Generative AI internship</li>
           <li>Used prompt-engineering techniques across 5+ language pairs to preserve semantic meaning</li>
@@ -627,6 +745,7 @@
           <span class="proj-tag">Python</span><span class="proj-tag">Gen AI</span><span class="proj-tag">Prompt Engineering</span>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -652,15 +771,20 @@
             <div class="ach-view-hint">🔍 Click to view certificate</div>
           </div>
         </div>
+        <!-- To make this clickable, add your certificate image and use: onclick="openCertModal('assets/inamigos-certificate.png', 'InAmigos Foundation Internship Certificate')" -->
         <div class="ach-item">
-          <div class="ach-icon">🚀</div>
-          <div class="ach-text">Actively participated in <strong style="color:var(--text)">hackathons &amp; coding competitions</strong>, demonstrating teamwork, adaptability, and problem-solving under time constraints.</div>
+          <div class="ach-icon">🎓</div>
+          <div class="ach-text">Completed the <strong style="color:var(--text)">InAmigos Foundation AI Web Development internship</strong> (Jul–Aug 2026), delivering the Social Sage platform as the project.</div>
         </div>
         <div class="ach-item ach-clickable" onclick="openCertModal('assets/logitech-certificate.png', 'Certificate of Excellence — Women Who Master Hackathon 2026')">
           <div class="ach-icon">🏅</div>
           <div class="ach-text">Received a <strong style="color:var(--text)">Certificate of Excellence</strong> for reaching the Zonal Round of the <strong style="color:var(--text)">Women Who Master Hackathon 2026</strong> — an all-women national initiative by Logitech &amp; Aspire For Her, and a Guinness World Records title-holder as the largest women-only generative AI hackathon.
             <div class="ach-view-hint">🔍 Click to view certificate</div>
           </div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-icon">🚀</div>
+          <div class="ach-text">Participated in <strong style="color:var(--text)">Escape Velocity 1.0 AI Hackathon</strong> (built The Resilient News Anchor) and the <strong style="color:var(--text)">AKTU AI Tech Confluence 2025</strong> hackathon (GUVI/HCL certificate of participation), among other coding competitions.</div>
         </div>
       </div>
       <div>
@@ -679,9 +803,22 @@
         </div>
         <div class="cert-item ach-clickable" onclick="openCertModal('assets/datascience-certificate.png', 'Data Science Certification — CodeWithHarry')">
           <div class="cert-icon">📊</div>
-          <div class="ach-text"><strong style="color:var(--text)">Data Science Certification</strong> – CodeWithHarry: Python, data analysis, and introductory machine learning concepts.
+          <div class="ach-text"><strong style="color:var(--text)">The Ultimate Job Ready Data Science Course</strong> – CodeWithHarry: Python, data analysis, and introductory machine learning concepts.
             <div class="ach-view-hint">🔍 Click to view certificate</div>
           </div>
+        </div>
+        <!-- To make the next items clickable, add the certificate images to /assets and use onclick="openCertModal('assets/<file>.png', '<caption>')" -->
+        <div class="cert-item">
+          <div class="cert-icon">🌐</div>
+          <div class="ach-text"><strong style="color:var(--text)">Introduction to Modern AI</strong> – Cisco Networking Academy / EdCreate Foundation (Jul 2025)</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">☁️</div>
+          <div class="ach-text"><strong style="color:var(--text)">Salesforce Administrator &amp; App Builder</strong> – Simplilearn SkillUP (Sep 2026)</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">⛰️</div>
+          <div class="ach-text"><strong style="color:var(--text)">Salesforce Trailhead</strong> – Hiker rank, 6 badges including Generative AI Basics, AI Fundamentals, Agentforce 360 Platform Basics and Prompt Builder</div>
         </div>
       </div>
     </div>
@@ -728,11 +865,11 @@
       <div class="section-line" style="margin:0 auto 3rem"></div>
     </div>
     <div class="contact-card reveal">
-      <p>I'm actively looking for SDE internship opportunities. Whether you have a project in mind or just want to say hi — my inbox is always open!</p>
+      <p>I'm actively looking for SDE internship and entry-level opportunities. Whether you have a project in mind or just want to say hi — my inbox is always open!</p>
       <div class="contact-links">
         <a href="mailto:yashikakeshariykmzp@gmail.com" class="contact-link">✉ yashikakeshariykmzp@gmail.com</a>
-        <a href="https://linkedin.com/in/yashika-keshari" class="contact-link" target="_blank">💼 LinkedIn</a>
-        <a href="https://github.com/Yashika366" class="contact-link" target="_blank">🐙 GitHub</a>
+        <a href="https://linkedin.com/in/yashika-keshari" class="contact-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="https://github.com/Yashika366" class="contact-link" target="_blank" rel="noopener">🐙 GitHub</a>
         <a href="tel:+919151344544" class="contact-link">📞 +91 9151344544</a>
       </div>
     </div>
@@ -781,7 +918,7 @@
   // Stagger child reveals
   document.querySelectorAll('.skills-grid, .projects-grid').forEach(grid => {
     [...grid.children].forEach((child, i) => {
-      child.style.transitionDelay = `${i * 0.1}s`;
+      child.style.transitionDelay = `${(i % 3) * 0.1}s`;
     });
   });
 </script>
